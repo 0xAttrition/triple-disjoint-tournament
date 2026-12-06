@@ -1,5 +1,9 @@
-import TripleDisjoint.Defs
-import TripleDisjoint.Data
+module
+
+public import TripleDisjoint.Defs
+public import TripleDisjoint.Data
+
+@[expose] public section
 
 /-!
 # Verified Held-Karp DP Lower Bound for Weighted Slater on `(Q11, w11)`

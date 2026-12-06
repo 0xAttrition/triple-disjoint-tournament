@@ -1,4 +1,8 @@
-import TripleDisjoint.Defs
+module
+
+public import TripleDisjoint.Defs
+
+@[expose] public section
 
 /-!
 # Concrete Order-18 Tournament Data & Held-Karp DP Certificate

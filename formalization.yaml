@@ -1,37 +1,135 @@
-schema_version: "1"
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
   name: "Order-18 Tournament with Mutually Disjoint Banks, Slater, and Copeland Sets"
-  description: >
-    A self-contained, zero-Mathlib Lean 4 formalization proving the existence of an
-    order-18 tournament whose Banks set, Slater set, and Copeland set are nonempty and
-    mutually pairwise disjoint (CO = {1}, SL = {0}, 2 in BA, 0 and 1 not in BA).
-    This reduces the upper bound from the 1991 construction of order 139 by Laffond and
-    Laslier (cited in Brandt and Grundbacher, Social Choice and Welfare, 2025, Footnote 1)
-    to 18, narrowing the minimum order to the interval [13, 18].
+  description: >-
+    A self-contained, zero-Mathlib Lean 4 formalization proving the existence of a
+    strict tournament of order 18 whose Banks set, Slater set, and Copeland set are
+    all nonempty and mutually pairwise disjoint (CO = {1}, SL = {0} with minimum 37
+    upsets vs. >= 38 for all other top vertices, and 2 in BA while 0 and 1 are not
+    in BA). This improves the 1991 Laffond-Laslier construction (order 139 per
+    Brandt and Grundbacher, Social Choice and Welfare, 2025, Footnote 1; some earlier
+    surveys cite 75) down to order 18, narrowing the minimum order to [13, 18].
+  authors:
+    - "0xAttrition"
   license: "MIT"
-  ai_assisted: true
-  ai_disclosure: >
-    The order-18 modular construction was discovered via computational search guided by
-    a weighted-quotient modular decomposition theorem, and the Lean 4 formalization was
-    authored with AI assistance and mechanically checked by the Lean 4.36.0 kernel using
-    only the three standard axioms (propext, Classical.choice, Quot.sound).
-references:
+  responsible_maintainers:
+    - "0xAttrition"
+
+classification:
+  arxiv: ["cs.GT", "math.CO"]
+  msc2020: ["91B14", "05C20"]
+
+sources:
+  - title: "An order-18 tournament with mutually pairwise-disjoint Banks, Slater, and Copeland sets"
+    authors:
+      - "0xAttrition"
+    type: "original-proof"
+    relationship: "other"
+    note: "Original modular construction (11-vertex quotient with weights [1, 1, 1, 1, 2, 2, 1, 4, 3, 1, 1]) and complete Lean 4 proof first presented in this repository."
   - title: "Slater's winners of a tournament may not be in the Banks set"
-    authors: "Gilbert Laffond and Jean-Francois Laslier"
-    journal: "Social Choice and Welfare, 8(4):365-369"
-    year: 1991
-    note: "Presented an order-139 tournament in which the Banks set, Slater set, and Copeland set are all mutually disjoint."
+    authors:
+      - "Gilbert Laffond"
+      - "Jean-Francois Laslier"
+    id: "doi:10.1007/BF00183047"
+    type: "article"
+    location: "Social Choice and Welfare, 8(4):365-369 (1991)"
+    relationship: "background"
+    note: "Original construction showing the Banks, Slater, and Copeland sets can be mutually disjoint (order 139 per Brandt & Grundbacher 2025; some earlier surveys cite 75)."
   - title: "The Banks Set and the Bipartisan Set May Be Disjoint"
-    authors: "Felix Brandt and Florian Grundbacher"
-    journal: "Social Choice and Welfare"
-    year: 2025
-    arxiv: "2308.01881"
-    note: "Footnote 1 cites Laffond & Laslier (1991) order 139 for mutually disjoint Banks, Slater, and Copeland sets."
-  - title: "A tournament of order 14 with disjoint Banks and Slater sets"
-    authors: "Patric R. J. Ostergard and Vesa P. Vaskelainen"
-    journal: "Discrete Applied Mathematics, 158(5):588-591"
-    year: 2010
+    authors:
+      - "Felix Brandt"
+      - "Florian Grundbacher"
+    id: "arXiv:2308.01881v3"
+    type: "article"
+    location: "Social Choice and Welfare (May 2025), Footnote 1"
+    relationship: "background"
+    note: "Cites Laffond & Laslier (1991) order 139 for mutually disjoint Banks, Slater, and Copeland sets."
   - title: "Choosing from a tournament"
-    authors: "Herve Moulin"
-    journal: "Social Choice and Welfare, 3(4):271-291"
-    year: 1986
+    authors:
+      - "Herve Moulin"
+    id: "doi:10.1007/BF00433560"
+    type: "article"
+    location: "Social Choice and Welfare, 3(4):271-291 (1986)"
+    relationship: "background"
+    note: "Order-13 tournament with disjoint Banks and Copeland sets (minimality proved by Hudry 1999), giving the lower bound >= 13."
+  - title: "A tournament of order 14 with disjoint Banks and Slater sets"
+    authors:
+      - "Patric R. J. Ostergard"
+      - "Vesa P. Vaskelainen"
+    id: "doi:10.1016/j.dam.2009.10.015"
+    type: "article"
+    location: "Discrete Applied Mathematics, 158(5):588-591 (2010)"
+    relationship: "background"
+    note: "Smallest known tournament separating Banks and Slater (order 14, lower bound 11)."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves the existence of a strict order-18 tournament with nonempty, mutually
+    pairwise-disjoint Banks, Slater, and Copeland sets (upper bound <= 18). Does not
+    prove minimality; the exact minimum order remains in [13, 18].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "TripleDisjoint.exists_triple_disjoint_tournament_order_18"
+      file: "TripleDisjoint.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gemini-4-neon"
+      framework: "Antigravity"
+      tool_setup: >-
+        Weighted-quotient simulated annealing in Python/Numba to discover the order-18
+        modular tournament, exact scipy MILP and 2^18 Held-Karp DP for independent
+        verification, and agent-authored Lean 4.36.0 formalization verified directly
+        by the Lean kernel (no native_decide).
+      cost:
+        wall_time: "1 day"
+        spend_usd: "subscription-based"
+        hardware: "Local desktop (Ryzen 9 7950X3D, RTX 4090)"
+      prompting_notes: "Autonomous target selection, search, verification, and Lean 4 formalization."
+  spend_usd: "subscription-based"
+  notes: >-
+    The construction was found via computational search guided by a modular
+    Banks/Slater decomposition theorem and formalized in pure Lean 4 without Mathlib.
+
+fidelity:
+  divergences: >-
+    None known. Challenge.lean states the theorem directly using standard textbook
+    definitions of strict tournaments, Copeland out-degree maximizers, inclusion-maximal
+    transitive subtournaments (Banks), and minimum-upset linear orderings (Slater).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Independent AI audits (Claude and Gemini)"
+  notes: >-
+    Definitions, axioms, leanchecker output, and independent Python re-verification
+    (exact 2^18 Held-Karp DP, 18x pinned MILP, exact inclusion-maximal Banks DFS)
+    were audited independently by separate AI agents.
+
+alignment:
+  namespace: "TripleDisjoint"
+  statements:
+    - source: "Original result: existence of an order-18 tournament with mutually disjoint Banks, Slater, and Copeland sets"
+      lean: "TripleDisjoint.exists_triple_disjoint_tournament_order_18"
+      module: "TripleDisjoint"
+      status: "proved"
+      note: "Proved via modular Banks projection, modular Slater collapse, two internal 3-cycles, and a kernel-checked 2,048-entry Held-Karp DP certificate on the 11-vertex quotient Q11."
+
+acknowledgements: "Lean 4 team and the Social Choice tournament-solutions literature (Moulin, Banks, Laffond, Laslier, Charon, Hudry, Ostergard, Vaskelainen, Brandt, Grundbacher)."

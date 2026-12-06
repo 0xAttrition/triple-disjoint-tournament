@@ -1,5 +1,9 @@
-import TripleDisjoint.Defs
-import TripleDisjoint.Data
+module
+
+public import TripleDisjoint.Defs
+public import TripleDisjoint.Data
+
+public section
 
 /-!
 # Copeland and Banks Proofs for `T18`

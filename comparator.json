@@ -4,9 +4,10 @@
   "theorem_names": [
     "TripleDisjoint.exists_triple_disjoint_tournament_order_18"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ]
 }

@@ -1,7 +1,11 @@
-import TripleDisjoint.Defs
-import TripleDisjoint.Data
-import TripleDisjoint.CopelandBanks
-import TripleDisjoint.Slater
+module
+
+public import TripleDisjoint.Defs
+public import TripleDisjoint.Data
+public import TripleDisjoint.CopelandBanks
+public import TripleDisjoint.Slater
+
+public section
 
 /-!
 # An Order-18 Tournament with Mutually Pairwise-Disjoint Banks, Slater, and Copeland Sets
@@ -13,10 +17,9 @@ and the **Copeland set** are all nonempty and mutually pairwise disjoint:
 - `SL(T) = {0}` (unique Slater winner, minimum 37 upsets vs. ≥ 38 for all other top vertices),
 - `2 ∈ BA(T)` while `0 ∉ BA(T)` and `1 ∉ BA(T)`.
 
-This reduces the upper bound from the order-**139** construction of Laffond & Laslier (1991)
-(*Social Choice and Welfare* 8(4):365-369, cited in Brandt & Grundbacher, *Social Choice and
-Welfare*, May 2025, `arXiv:2308.01881v3`, Footnote 1) down to **18** (7.7x smaller),
-narrowing the minimum order to the interval `[13, 18]`.
+This improves the 1991 Laffond-Laslier construction (order 139 per Brandt & Grundbacher,
+*Social Choice and Welfare*, May 2025, `arXiv:2308.01881v3`, Footnote 1; some earlier surveys
+cite 75) down to **order 18**, narrowing the minimum order to the interval `[13, 18]`.
 -/
 
 namespace TripleDisjoint

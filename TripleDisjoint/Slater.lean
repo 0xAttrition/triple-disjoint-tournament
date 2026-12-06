@@ -1,6 +1,10 @@
-import TripleDisjoint.Defs
-import TripleDisjoint.Data
-import TripleDisjoint.SlaterDP
+module
+
+public import TripleDisjoint.Defs
+public import TripleDisjoint.Data
+public import TripleDisjoint.SlaterDP
+
+public section
 
 /-!
 # Modular Slater Collapse & Uniqueness of Slater Winner `{0}` for `T18`

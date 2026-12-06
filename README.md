@@ -2,7 +2,7 @@
 
 A self-contained, zero-Mathlib Lean 4 formalization proving the existence of a tournament of **order 18** whose **Banks set**, **Slater set**, and **Copeland set** are all nonempty and mutually pairwise disjoint.
 
-This improves the upper bound from the previously published construction of **order 139** by Laffond & Laslier (1991) (*Social Choice and Welfare* 8(4):365-369, cited in Brandt & Grundbacher, *Social Choice and Welfare*, May 2025, `arXiv:2308.01881v3`, Footnote 1) down to **order 18** (7.7x smaller).
+This improves the 1991 Laffond-Laslier construction (*Social Choice and Welfare* 8(4):365-369; order **139** per Brandt & Grundbacher, *Social Choice and Welfare*, May 2025, `arXiv:2308.01881v3`, Footnote 1, while some earlier surveys cite **75**) down to **order 18**.
 
 For context on the bounds in Social Choice theory:
 - Disjoint Banks and Copeland requires at least **13** vertices (Moulin 1986; minimality proved by Hudry 1999).

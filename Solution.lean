@@ -1,4 +1,8 @@
-import TripleDisjoint
+module
+
+public import TripleDisjoint
+
+public section
 
 /-!
 # Solution Module for Palomar / Comparator Verification

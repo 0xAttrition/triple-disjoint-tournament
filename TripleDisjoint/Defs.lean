@@ -1,9 +1,14 @@
+module
+
+@[expose] public section
+
 /-!
 # Textbook Definitions for Tournament Solutions (Copeland, Banks, Slater)
 
-Pure Lean 4 (no Mathlib dependency). All definitions follow the standard Social Choice
-formulations (Moulin 1986; Banks 1985; Laffond & Laslier 1991; Laslier 1997;
-Brandt, Brill & Harrenstein 2016; Brandt & Grundbacher 2025).
+Pure Lean 4 (no Mathlib dependency). Kept identical to the definitions in `Challenge.lean`.
+All definitions follow the standard Social Choice formulations (Moulin 1986; Banks 1985;
+Laffond & Laslier 1991; Laslier 1997; Brandt, Brill & Harrenstein 2016;
+Brandt & Grundbacher 2025).
 -/
 
 namespace TripleDisjoint

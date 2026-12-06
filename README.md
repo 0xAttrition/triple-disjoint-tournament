@@ -59,7 +59,7 @@ lake build
 
 The proof uses only Lean's three standard axioms.
 
-The search and the Lean proof were done with AI (Gemini), and audited with a second model (Claude).
+The search and the Lean proof were done with AI (Gemini 4 Neon), and audited with a second model (Claude Opus 5.5).
 
 ## References
 

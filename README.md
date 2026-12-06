@@ -18,7 +18,7 @@ We construct an explicit tournament `T18` on `Fin 18` such that:
 
 ### Additional Tournament Solutions on `T18` (Computed in Python)
 
-- **Bipartisan set (`BP`):** `{2, 3, 5, 9, 11, 12, 16}` (unique Nash equilibrium weights `[1/5, 1/5, 1/5, 1/15, 1/15, 1/15, 1/5]`). Notably, `BP(T18)` is also disjoint from both `SL(T18)` and `CO(T18)`, so `(SL union CO) intersect (BA union BP) = empty`.
+- **Bipartisan set (`BP`):** `{1, 3, 6, 9, 10, 12, 13, 14, 15, 16, 17}` (11 vertices; unique Nash equilibrium weights `1/23` on `{1, 3, 9, 10, 12, 16}`, `3/23` on `17`, `7/23` on `6`, and `7/69` on `{13, 14, 15}`, verified in exact rational arithmetic). `BP(T18)` is disjoint from `SL(T18)` (`0` has payoff `-1/23`), intersects `CO(T18)` at `{1}`, and satisfies `BP subset UC`.
 - **Uncovered set (`UC`):** `BA union SL union CO` (14 vertices; `{0}` and `{1}` are uncovered).
 - **Top cycle (`TC`):** all 18 vertices (strongly connected).
 

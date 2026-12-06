@@ -16,6 +16,12 @@ We construct an explicit tournament `T18` on `Fin 18` such that:
 - **Slater set:** `SL(T18) = {0}` (unique top element of minimum-upset rankings: optimal upsets = `37`, vs. `>= 38` for every linear ordering starting with any vertex `v != 0`).
 - **Banks set:** `2 in BA(T18)` (witnessed by the inclusion-maximal transitive subtournament `{0, 2, 3, 8, 16, 17}` with top `2`), while `0 not in BA(T18)` and `1 not in BA(T18)`. (In total `|BA(T18)| = 12`.)
 
+### Additional Tournament Solutions on `T18` (Computed in Python)
+
+- **Bipartisan set (`BP`):** `{2, 3, 5, 9, 11, 12, 16}` (unique Nash equilibrium weights `[1/5, 1/5, 1/5, 1/15, 1/15, 1/15, 1/5]`). Notably, `BP(T18)` is also disjoint from both `SL(T18)` and `CO(T18)`, so `(SL union CO) intersect (BA union BP) = empty`.
+- **Uncovered set (`UC`):** `BA union SL union CO` (14 vertices; `{0}` and `{1}` are uncovered).
+- **Top cycle (`TC`):** all 18 vertices (strongly connected).
+
 ## Construction and Proof Architecture
 
 `T18` is the modular composition `Q11[M_0, ..., M_10]` of an 11-vertex quotient tournament `Q11` with module sizes `w = [1, 1, 1, 1, 2, 2, 1, 4, 3, 1, 1]` (near-regular internal blocks):

@@ -2,12 +2,12 @@
 
 A self-contained, zero-Mathlib Lean 4 formalization proving the existence of a tournament of **order 18** whose **Banks set**, **Slater set**, and **Copeland set** are all nonempty and mutually pairwise disjoint.
 
-This improves the previously smallest known construction of **order 139** by Laffond & Laslier (1991) (cited in Brandt & Grundbacher, *Social Choice and Welfare*, May 2025, `arXiv:2308.01881v3`, Footnote 1) by a factor of **7.7x**.
+This improves the upper bound from the previously published construction of **order 139** by Laffond & Laslier (1991) (*Social Choice and Welfare* 8(4):365-369, cited in Brandt & Grundbacher, *Social Choice and Welfare*, May 2025, `arXiv:2308.01881v3`, Footnote 1) down to **order 18** (7.7x smaller).
 
-For context on the pairwise lower bounds in Social Choice theory:
-- Disjoint Banks and Copeland requires at least **13** vertices (Moulin 1986; exact minimum).
+For context on the bounds in Social Choice theory:
+- Disjoint Banks and Copeland requires at least **13** vertices (Moulin 1986; minimality proved by Hudry 1999).
 - Disjoint Banks and Slater is known down to **14** vertices (Ostergard & Vaskelainen 2010; lower bound 11).
-- All three pairwise disjoint simultaneously is now achieved at **18** vertices.
+- All three pairwise disjoint simultaneously is now known to exist at **18** vertices, narrowing the exact minimum order to the interval **[13, 18]** (we do not prove 18 is minimal; whether 14, 15, 16, or 17 is achievable remains open).
 
 ## Result (`TripleDisjoint.lean`)
 

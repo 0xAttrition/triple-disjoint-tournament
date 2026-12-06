@@ -13,9 +13,10 @@ and the **Copeland set** are all nonempty and mutually pairwise disjoint:
 - `SL(T) = {0}` (unique Slater winner, minimum 37 upsets vs. ≥ 38 for all other top vertices),
 - `2 ∈ BA(T)` while `0 ∉ BA(T)` and `1 ∉ BA(T)`.
 
-This improves the previously smallest known construction of order **139** due to
-Laffond & Laslier (1991) (cited in Brandt & Grundbacher, *Social Choice and Welfare*,
-May 2025, `arXiv:2308.01881v3`, Footnote 1) by a factor of **7.7×**.
+This reduces the upper bound from the order-**139** construction of Laffond & Laslier (1991)
+(*Social Choice and Welfare* 8(4):365-369, cited in Brandt & Grundbacher, *Social Choice and
+Welfare*, May 2025, `arXiv:2308.01881v3`, Footnote 1) down to **18** (7.7x smaller),
+narrowing the minimum order to the interval `[13, 18]`.
 -/
 
 namespace TripleDisjoint

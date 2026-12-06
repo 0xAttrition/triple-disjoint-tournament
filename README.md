@@ -4,6 +4,8 @@
 
 An 18-vertex tournament with disjoint Banks, Slater and Copeland sets.
 
+![The Attrition tournament](attrition.png)
+
 A tournament is a round robin with no draws. There are several standard ways to pick its winners:
 
 - Copeland: the players with the most wins.

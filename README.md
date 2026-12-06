@@ -1,67 +1,69 @@
-# Order-18 Tournament with Mutually Disjoint Banks, Slater, and Copeland Sets
+# An 18-vertex tournament with disjoint Banks, Slater and Copeland sets
 
-A self-contained, zero-Mathlib Lean 4 formalization proving the existence of a tournament of **order 18** whose **Banks set**, **Slater set**, and **Copeland set** are all nonempty and mutually pairwise disjoint.
+A tournament is a round robin with no draws. There are several standard ways to pick its winners:
 
-This improves the 1991 Laffond-Laslier construction (*Social Choice and Welfare* 8(4):365-369; order **139** per Brandt & Grundbacher, *Social Choice and Welfare*, May 2025, `arXiv:2308.01881v3`, Footnote 1, while some earlier surveys cite **75**) down to **order 18**.
+- Copeland: the players with the most wins.
+- Slater: the players who come first in a ranking that contradicts as few results as possible.
+- Banks: the players at the top of a transitive subtournament that cannot be extended.
 
-For context on the bounds in Social Choice theory:
-- Disjoint Banks and Copeland requires at least **13** vertices (Moulin 1986; minimality proved by Hudry 1999).
-- Disjoint Banks and Slater is known down to **14** vertices (Ostergard & Vaskelainen 2010; lower bound 11).
-- All three pairwise disjoint simultaneously is now known to exist at **18** vertices, narrowing the exact minimum order to the interval **[13, 18]** (we do not prove 18 is minimal; whether 13, 14, 15, 16, or 17 is achievable remains open).
+Laffond and Laslier (1991) showed that these three sets can be pairwise disjoint. Their example has 139 vertices according to Brandt and Grundbacher (2025), or 75 according to earlier surveys. This repository gives one with 18 and proves it in Lean 4.
 
-## Result (`TripleDisjoint.lean`)
+We don't know whether 18 is minimal. Banks and Copeland alone cannot be disjoint below 13 vertices (Hudry 1999), so 13 to 17 are open.
 
-We construct an explicit tournament `T18` on `Fin 18` such that:
-- **Copeland set:** `CO(T18) = {1}` (unique maximum out-degree `11`, vs. `<= 10` for all other vertices).
-- **Slater set:** `SL(T18) = {0}` (unique top element of minimum-upset rankings: optimal upsets = `37`, vs. `>= 38` for every linear ordering starting with any vertex `v != 0`).
-- **Banks set:** `2 in BA(T18)` (witnessed by the inclusion-maximal transitive subtournament `{0, 2, 3, 8, 16, 17}` with top `2`), while `0 not in BA(T18)` and `1 not in BA(T18)`. (In total `|BA(T18)| = 12`.)
+## The tournament
 
-### Additional Tournament Solutions on `T18` (Computed in Python)
+Row i, column j is 1 if i beats j.
 
-- **Bipartisan set (`BP`):** `{1, 3, 6, 9, 10, 12, 13, 14, 15, 16, 17}` (11 vertices; unique Nash equilibrium weights `1/23` on `{1, 3, 9, 10, 12, 16}`, `3/23` on `17`, `7/23` on `6`, and `7/69` on `{13, 14, 15}`, verified in exact rational arithmetic). `BP(T18)` is disjoint from `SL(T18)` (`0` has payoff `-1/23`), intersects `CO(T18)` at `{1}`, and satisfies `BP subset UC`.
-- **Uncovered set (`UC`):** `BA union SL union CO` (14 vertices; `{0}` and `{1}` are uncovered).
-- **Top cycle (`TC`):** all 18 vertices (strongly connected).
+```text
+ 0  000011110111100010
+ 1  100111000111111100
+ 2  110100001000000011
+ 3  100000110111100010
+ 4  001101110000000000
+ 5  001100110000000000
+ 6  011000011111100011
+ 7  011000001111100011
+ 8  110111000111100010
+ 9  001011000011011101
+10  001011000001111101
+11  001011000000111101
+12  001011000100011101
+13  101111111000001000
+14  101111111000000100
+15  101111111000010000
+16  010011000111111100
+17  110111001000011110
+```
 
-## Construction and Proof Architecture
+- Copeland set: {1}, with 11 wins. Nobody else has more than 10.
+- Slater set: {0}. The best ranking contradicts 37 results, and any ranking with someone else on top contradicts at least 38.
+- Banks set: {2, 3, 6, 8, 9, 10, 12, 13, 14, 15, 16, 17}.
 
-`T18` is the modular composition `Q11[M_0, ..., M_10]` of an 11-vertex quotient tournament `Q11` with module sizes `w = [1, 1, 1, 1, 2, 2, 1, 4, 3, 1, 1]` (near-regular internal blocks):
+Lean proves the Copeland and Slater sets in full. For Banks it proves what the theorem needs: 2 is in, 0 and 1 are out. The full Banks set was computed in Python.
 
-1. **Copeland (`TripleDisjoint/CopelandBanks.lean`):** Direct finite verification of all 18 out-degrees.
-2. **Banks (`TripleDisjoint/CopelandBanks.lean`):**
-   - `2 in BA(T18)` via an explicit inclusion-maximal transitive subtournament.
-   - `0 not in BA(T18)` and `1 not in BA(T18)` via a general modular-projection theorem: any maximal transitive subtournament of `T18` with top in module `k` projects to a transitive subtournament of `Q11` with top `k` that cannot be dominated by any vertex of `Q11`. Checking all subsets of `out_{Q11}(0)` (16 subsets) and `out_{Q11}(1)` (32 subsets) rules out both.
-3. **Slater (`TripleDisjoint/SlaterDP.lean` and `TripleDisjoint/Slater.lean`):**
-   - **Upper bound (`37`):** Explicit linear ordering `ord0` with top `0` and `upsets T18 ord0 = 37`.
-   - **Modular Slater Collapse:** For any strict linear order on `T18`, collapsing each module `M_i` to a vertex minimizing its external upset cost does not increase total upsets, preserves previously collapsed contiguous blocks, and either strictly drops upsets by at least 1 or places the starting module `M_k` contiguously at the front.
-   - **Internal lower bound (`>= 2`):** Block 7 contains the 3-cycle `(9, 10, 12)` and block 8 contains the 3-cycle `(13, 14, 15)`. Any linear ordering incurs at least 1 upset on each cycle.
-   - **Quotient lower bound (`>= 35`, and `>= 36` if starting with `k != 0`):** A 2,048-entry Held-Karp dynamic programming certificate for weighted Slater on `(Q11, w)` is verified directly in the Lean 4 kernel (no `native_decide`), combined with strong induction over bitmasks.
+## Proof
 
-## Verification
+The tournament is an 11-vertex tournament with some vertices replaced by small blocks, of sizes 1, 1, 1, 1, 2, 2, 1, 4, 3, 1, 1.
 
-Requires Lean `v4.36.0` (pinned in `lean-toolchain`). No Mathlib download is needed; a clean cold build takes ~13 seconds:
+Copeland is a direct count. For Banks, any chain topped by 0 or 1 projects to the 11-vertex tournament, where some vertex always beats the whole chain, so the chain was not maximal. For Slater, moving each block together never adds contradictions. That reduces the problem to a weighted ranking of 11 vertices, which a dynamic programming table settles. Lean's kernel checks the table.
+
+The definitions and the theorem are in `Challenge.lean`.
+
+## Build
+
+Needs Lean 4.36.0. Mathlib is not used.
 
 ```bash
-lake clean
 lake build
 ```
 
-Verify axioms of the main theorems:
+The proof uses only Lean's three standard axioms.
 
-```bash
-lake env lean --stdin <<'EOF'
-import Solution
-#print axioms TripleDisjoint.exists_triple_disjoint_tournament_order_18
-#print axioms TripleDisjoint.T18_triple_disjoint_strong
-EOF
-```
+The search and the Lean proof were done with AI (Gemini), and audited with a second model (Claude).
 
-Expected output:
+## References
 
-```text
-'TripleDisjoint.exists_triple_disjoint_tournament_order_18' depends on axioms: [propext, Classical.choice, Quot.sound]
-'TripleDisjoint.T18_triple_disjoint_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
-```
-
-## AI-Assisted Disclosure
-
-The modular weighted-quotient search, independent MILP verification, and Lean 4 formalization were developed with AI assistance. Every theorem in `TripleDisjoint` and `Solution` is mechanically verified from scratch by the Lean 4.36.0 kernel using only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry` and zero `native_decide`.
+- G. Laffond, J.-F. Laslier. Slater's winners of a tournament may not be in the Banks set. Social Choice and Welfare 8 (1991), 365–369.
+- O. Hudry. A smallest tournament for which the Banks set and the Copeland set are disjoint. Social Choice and Welfare 16 (1999), 137–143.
+- P. Östergård, V. Vaskelainen. A tournament of order 14 with disjoint Banks and Slater sets. Discrete Applied Mathematics 158 (2010), 588–591.
+- F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. Social Choice and Welfare (2025).

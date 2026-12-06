@@ -1,0 +1,12 @@
+name = "triple-disjoint-tournament"
+version = "0.1.0"
+defaultTargets = ["TripleDisjoint", "Solution"]
+
+[[lean_lib]]
+name = "TripleDisjoint"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

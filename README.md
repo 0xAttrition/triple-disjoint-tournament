@@ -7,7 +7,7 @@ This improves the 1991 Laffond-Laslier construction (*Social Choice and Welfare*
 For context on the bounds in Social Choice theory:
 - Disjoint Banks and Copeland requires at least **13** vertices (Moulin 1986; minimality proved by Hudry 1999).
 - Disjoint Banks and Slater is known down to **14** vertices (Ostergard & Vaskelainen 2010; lower bound 11).
-- All three pairwise disjoint simultaneously is now known to exist at **18** vertices, narrowing the exact minimum order to the interval **[13, 18]** (we do not prove 18 is minimal; whether 14, 15, 16, or 17 is achievable remains open).
+- All three pairwise disjoint simultaneously is now known to exist at **18** vertices, narrowing the exact minimum order to the interval **[13, 18]** (we do not prove 18 is minimal; whether 13, 14, 15, 16, or 17 is achievable remains open).
 
 ## Result (`TripleDisjoint.lean`)
 

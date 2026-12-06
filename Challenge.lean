@@ -72,11 +72,11 @@ def InSlater {n : Nat} (T : Tournament n) (hn : 0 < n) (v : Fin n) : Prop :=
 theorem exists_triple_disjoint_tournament_order_18 :
     ∃ T : Tournament 18,
       (∃ v : Fin 18, InBanks T v) ∧
-      (∃ v : Fin 18, InSlater T (by decide) v) ∧
+      (∃ v : Fin 18, InSlater T (Nat.zero_lt_succ 17) v) ∧
       (∃ v : Fin 18, InCopeland T v) ∧
-      (∀ v : Fin 18, InBanks T v → ¬ InSlater T (by decide) v) ∧
+      (∀ v : Fin 18, InBanks T v → ¬ InSlater T (Nat.zero_lt_succ 17) v) ∧
       (∀ v : Fin 18, InBanks T v → ¬ InCopeland T v) ∧
-      (∀ v : Fin 18, InSlater T (by decide) v → ¬ InCopeland T v) := by
+      (∀ v : Fin 18, InSlater T (Nat.zero_lt_succ 17) v → ¬ InCopeland T v) := by
   sorry
 
 end TripleDisjoint

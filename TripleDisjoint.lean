@@ -39,11 +39,11 @@ theorem T18_triple_disjoint_strong :
 theorem exists_triple_disjoint_tournament_order_18 :
     ∃ T : Tournament 18,
       (∃ v : Fin 18, InBanks T v) ∧
-      (∃ v : Fin 18, InSlater T (by decide) v) ∧
+      (∃ v : Fin 18, InSlater T (Nat.zero_lt_succ 17) v) ∧
       (∃ v : Fin 18, InCopeland T v) ∧
-      (∀ v : Fin 18, InBanks T v → ¬ InSlater T (by decide) v) ∧
+      (∀ v : Fin 18, InBanks T v → ¬ InSlater T (Nat.zero_lt_succ 17) v) ∧
       (∀ v : Fin 18, InBanks T v → ¬ InCopeland T v) ∧
-      (∀ v : Fin 18, InSlater T (by decide) v → ¬ InCopeland T v) := by
+      (∀ v : Fin 18, InSlater T (Nat.zero_lt_succ 17) v → ¬ InCopeland T v) := by
   refine ⟨T18,
     ⟨⟨2, by decide⟩, banks_has_two⟩,
     ⟨⟨0, by decide⟩, (slater_unique ⟨0, by decide⟩).mpr rfl⟩,

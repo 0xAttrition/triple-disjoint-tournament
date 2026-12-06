@@ -49,11 +49,19 @@ sources:
   - title: "Choosing from a tournament"
     authors:
       - "Herve Moulin"
-    id: "doi:10.1007/BF00433560"
+    id: "doi:10.1007/BF00292732"
     type: "article"
     location: "Social Choice and Welfare, 3(4):271-291 (1986)"
     relationship: "background"
-    note: "Order-13 tournament with disjoint Banks and Copeland sets (minimality proved by Hudry 1999), giving the lower bound >= 13."
+    note: "Order-13 tournament with disjoint Banks and Copeland sets."
+  - title: "A smallest tournament for which the Banks set and the Copeland set are disjoint"
+    authors:
+      - "Olivier Hudry"
+    id: "doi:10.1007/s003550050135"
+    type: "article"
+    location: "Social Choice and Welfare, 16(1):137-143 (1999)"
+    relationship: "background"
+    note: "Proves that 13 is the minimum order for disjoint Banks and Copeland sets, establishing the lower bound >= 13."
   - title: "A tournament of order 14 with disjoint Banks and Slater sets"
     authors:
       - "Patric R. J. Ostergard"
@@ -62,7 +70,7 @@ sources:
     type: "article"
     location: "Discrete Applied Mathematics, 158(5):588-591 (2010)"
     relationship: "background"
-    note: "Smallest known tournament separating Banks and Slater (order 14, lower bound 11)."
+    note: "Smallest known tournament separating Banks and Slater (order 14, lower bound 11); its unique Copeland winner (vertex 1) lies in its Banks set."
 
 related_formalizations: []
 

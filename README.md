@@ -71,10 +71,10 @@ The search and the Lean proof were done with AI (Gemini 4 Neon), and audited wit
 
 ## References
 
-- G. Laffond, J.-F. Laslier. Slater's winners of a tournament may not be in the Banks set. Social Choice and Welfare 8 (1991), 355–363.
+- G. Laffond, J.-F. Laslier. Slater's winners of a tournament may not be in the Banks set. Social Choice and Welfare 8(4) (1991), 355–363.
 - O. Hudry. A smallest tournament for which the Banks set and the Copeland set are disjoint. Social Choice and Welfare 16 (1999), 137–143.
 - P. Östergård, V. Vaskelainen. A tournament of order 14 with disjoint Banks and Slater sets. Discrete Applied Mathematics 158 (2010), 588–591.
-- F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. *Social Choice and Welfare* 66 (2026), 349–355.
+- F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. *Social Choice and Welfare* 66(2) (2026), 349–355.
 
 ## Citation
 

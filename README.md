@@ -75,7 +75,6 @@ The search and the Lean proof were done with AI (Gemini 4 Neon), and audited wit
 - O. Hudry. A smallest tournament for which the Banks set and the Copeland set are disjoint. Social Choice and Welfare 16 (1999), 137–143.
 - P. Östergård, V. Vaskelainen. A tournament of order 14 with disjoint Banks and Slater sets. Discrete Applied Mathematics 158 (2010), 588–591.
 - F. Brandt, F. Grundbacher. The Banks set and the bipartisan set may be disjoint. Social Choice and Welfare (2025).
-## References
 
 ## Citation
 

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software or tournament construction, please cite it as below."
+authors:
+  - alias: "0xAttrition"
+title: "The Attrition Tournament: An 18-Vertex Tournament with Pairwise Disjoint Copeland, Slater, and Banks Sets"
+version: 1.0.0
+doi: 10.5281/zenodo.24909669
+date-released: 2026-12-06
+url: "https://github.com"
